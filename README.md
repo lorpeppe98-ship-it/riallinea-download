@@ -1,46 +1,56 @@
 # Riallinea
 
-Usa più schede audio insieme su Linux, allineate fra loro.
+**English** · [Italiano](README.it.md)
 
-Riallinea crea un'uscita virtuale che tutti i programmi vedono come quella di sistema, poi manda il segnale alle schede vere compensando la latenza di ognuna.
+Play audio through several sound cards at once on Linux, time-aligned with each other.
 
-![Finestra principale](immagini/finestra.png)
+Riallinea creates a virtual output that every program sees as the system output, then sends the signal to the real sound cards and compensates for the latency of each one. It is useful for combining USB, HDMI, Bluetooth and analog outputs, or for aligning a subwoofer with a pair of monitors.
 
-## Funzioni
+![Main window](immagini/finestra.png)
 
-- Delay per ogni uscita, calcolato con un microfono o regolato a orecchio, in millisecondi, metri e piedi
-- Matrice L, R, M/C per ogni canale fisico
-- Equalizzatore parametrico a 8 bande per ogni uscita, con low cut e high cut a 12 o 24 dB/ottava
-- Volume vero di ogni scheda, guadagno, muto e inversione di polarità
-- Suoni di prova per allineare sub e monitor
-- Continua a lavorare a finestra chiusa e si adatta quando una scheda viene collegata o staccata
+## Features
 
-![Equalizzatore](immagini/equalizzatore.png)
+- Delay for each output, calculated with a microphone or set by ear, shown in milliseconds, meters and feet
+- L, R, M/C (mono/center) matrix for every physical channel
+- 8-band parametric equalizer for each output, with low cut and high cut at 12 or 24 dB/octave
+- Real hardware volume of each card, plus gain, mute and polarity inversion
+- Test sounds for aligning a subwoofer with the main speakers
+- Keeps running with the window closed, and adapts when a card is plugged in or removed
 
-## Requisiti
+![Equalizer](immagini/equalizzatore.png)
 
-Ubuntu 24.04 o successivo su PC a 64 bit (amd64).
+## Requirements
 
-## Installazione
+Ubuntu 24.04 or later on a 64-bit PC (amd64), with PipeWire. The interface is in Italian only.
 
-1. Scarica [riallinea.deb](https://github.com/lorpeppe98-ship-it/riallinea-download/raw/main/riallinea.deb).
-2. Apri un terminale nella cartella dove l'hai scaricato e scrivi:
+## Installation
+
+1. Download [riallinea.deb](https://github.com/lorpeppe98-ship-it/riallinea-download/raw/main/riallinea.deb).
+2. Open a terminal in the folder where you saved it and run:
 
    ```sh
    sudo apt install ./riallinea.deb
    ```
 
-3. Apri Riallinea dal menu delle applicazioni, dal tuo utente e non da root.
+3. Open Riallinea from the applications menu, as your normal user and not as root.
 
-Per aggiornare ripeti gli stessi passi: le regolazioni restano. Per riavviare finestra e motore: `riallinea --riavvia`.
+To update, repeat the same steps: your settings are kept. To restart both the window and the audio engine: `riallinea --riavvia`.
 
-## Limiti
+## Quick start
 
-- La misura di un subwoofer in una stanza con riflessioni può sbagliare di qualche millisecondo: conviene rifinire a orecchio.
-- Il Bluetooth può cambiare latenza a ogni collegamento: in quel caso la misura va ripetuta.
+1. Turn on the outputs you want under **Uscite**, then the switch at the top left.
+2. Put the microphone at the listening position and choose it under **Microfono**.
+3. Press **Misura e allinea** (measure and align), then **Verifica** (check).
 
-## Licenza
+Start with the volumes low.
 
-Copyright © 2026 Broadcast System di Lorusso Giuseppe. Riallinea si può scaricare e usare gratuitamente, anche per lavoro. Non si può modificare, decompilare, ridistribuire o vendere senza autorizzazione scritta. Il testo completo è in [LICENSE](LICENSE).
+## Known limits
 
-Segnalazioni e suggerimenti sono benvenuti nella sezione Issues.
+- Measuring a subwoofer in a reflective room can be off by a few milliseconds, so fine-tune it by ear.
+- Bluetooth latency can change at every connection. If it does, measure again.
+
+## License
+
+Copyright © 2026 Broadcast System di Lorusso Giuseppe. Riallinea is free to download and use, including for work. It is not open source: you may not modify, decompile, redistribute or sell it without written permission. The full terms are in [LICENSE](LICENSE) (Italian), with an [English translation](LICENSE.en.md).
+
+Bug reports and suggestions are welcome under Issues, in English or Italian.
